@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>NotiBrick Toggle — Settings</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="page-header">
+        <div class="brand">
+          <span class="brand-dot"></span>
+          <h1>NotiBrick Toggle</h1>
+        </div>
+        <p class="subtitle">Configure the API endpoint and the toggle token this extension controls.</p>
+      </header>
+
+      <form id="settings-form" class="card">
+        <div class="field">
+          <label for="apiBaseUrl">API base URL</label>
+          <input
+            id="apiBaseUrl"
+            name="apiBaseUrl"
+            type="url"
+            placeholder="https://your-host/api/v1"
+            spellcheck="false"
+            autocomplete="off"
+            required />
+          <p class="hint">
+            The base URL of your NotiBrick API. Trailing slash is optional.
+            The extension calls <code>/toggle/value</code> and <code>/toggle/set</code> relative to this.
+          </p>
+        </div>
+
+        <div class="field">
+          <label for="apiToken">Toggle API token</label>
+          <div class="input-row">
+            <input
+              id="apiToken"
+              name="apiToken"
+              type="password"
+              placeholder="ntbk_..."
+              spellcheck="false"
+              autocomplete="off"
+              required />
+            <button id="toggle-visibility" type="button" class="ghost-btn">show</button>
+          </div>
+          <p class="hint">
+            Paste the API token shown on your token detail page. The token must be of type
+            <strong>toggle</strong>.
+          </p>
+        </div>
+
+        <div class="actions">
+          <button type="submit" id="save-btn" class="primary-btn">Save</button>
+          <button type="button" id="test-btn" class="secondary-btn">Test connection</button>
+          <span id="status" class="status hidden"></span>
+        </div>
+      </form>
+
+      <section class="card help">
+        <h2>How it works</h2>
+        <ol>
+          <li>Save your API base URL and a toggle-type token above.</li>
+          <li>Click the NotiBrick icon in your toolbar to see the current state.</li>
+          <li>Click the toggle button to flip it. The change is published to MQTT, lighting up your on-air sign.</li>
+        </ol>
+        <p class="hint">
+          Token type can't be changed after creation. If reads succeed but flip fails, double-check the token is a
+          <strong>toggle</strong> token, not a counter.
+        </p>
+      </section>
+    </main>
+
+    <script src="options.js"></script>
+  </body>
+</html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>NotiBrick Toggle</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-dot"></span>
+          <span class="brand-name">NotiBrick</span>
+        </div>
+        <button id="open-settings" class="icon-btn" title="Settings" aria-label="Settings">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6 1.65 1.65 0 0 0 10 3.09V3a2 2 0 1 1 4 0v.09A1.65 1.65 0 0 0 15 4.6a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9c.36.78.32 1.69-.1 2.45" />
+          </svg>
+        </button>
+      </header>
+
+      <section id="status-card" class="status-card status-unknown">
+        <div class="status-dot"></div>
+        <div class="status-text">
+          <div class="state-label" id="state-label">Loading…</div>
+          <div class="state-sub" id="state-sub">Reading current value</div>
+        </div>
+      </section>
+
+      <button id="toggle-btn" class="toggle-btn" disabled>
+        <span id="toggle-label">Toggle</span>
+      </button>
+
+      <div id="meta" class="meta hidden">
+        <span id="meta-text"></span>
+        <button id="refresh-btn" class="link-btn" title="Refresh">refresh</button>
+      </div>
+
+      <div id="not-configured" class="not-configured hidden">
+        <div class="nc-icon">⚙</div>
+        <h2>Set up your token</h2>
+        <p>Enter your NotiBrick API base URL and toggle token to get started.</p>
+        <button id="goto-settings" class="primary-btn">Open settings</button>
+      </div>
+
+      <div id="error-banner" class="error-banner hidden">
+        <span id="error-text"></span>
+      </div>
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
